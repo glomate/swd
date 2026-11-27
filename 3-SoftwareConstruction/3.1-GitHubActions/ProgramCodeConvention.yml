@@ -1,0 +1,19 @@
+name: Program Code Convention
+on:
+  push:
+    branches: laboratory-work-4
+  workflow_dispatch:
+jobs:
+  ProgramCodeLinter:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        file: [ProgramCode.js, ProgramCodeModified.js]
+    steps:
+      - name: Checkout Code in Repository
+        uses: actions/checkout@v4
+      - name: Install JavaScript Linter Biome
+        run: npm install --save-dev --save-exact @biomejs/biome@2.3.8
+      - name: Validate js-file
+        run: npx @biomejs/biome check 3-SoftwareConstruction/3.1-GitHubActions/${{ matrix.file }}
